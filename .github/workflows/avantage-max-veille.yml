@@ -4,6 +4,12 @@ on:
     # Deux fois par semaine, à :37 pour éviter l'heure pleine (UTC).
     - cron: '37 7 * * 1,4'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/avantage-max-veille.yml'
+      - 'avantage-max-unifie/veille/collecte.py'
+      - 'avantage-max-unifie/veille/sources.json'
 permissions:
   contents: write
 concurrency:
