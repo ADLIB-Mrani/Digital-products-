@@ -1,7 +1,16 @@
 {
-  "last_checked": null,
-  "run_status": "En attente de la première exécution planifiée",
-  "new_items": 0,
-  "total_discoveries": 6,
-  "source_results": []
+  "last_checked": "2026-12-20T12:51:47+00:00",
+  "run_status": "Terminé ; les sources inaccessibles sont ignorées",
+  "new_items": 30,
+  "total_discoveries": 36,
+  "source_results": [
+    "TheStudentRepo : OK",
+    "Student Dev Resources : OK",
+    "Awesome Edu Perks : OK",
+    "Student Developer Deals : OK",
+    "Student Discounts : OK",
+    "Student Benefits : OK",
+    "r/etudiants : indisponible (Reddit : robots.txt interdit ou indisponible)",
+    "r/bon_plan_etudiant : indisponible (Reddit : robots.txt interdit ou indisponible)"
+  ]
 }
