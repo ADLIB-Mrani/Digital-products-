@@ -1,0 +1,102 @@
+{
+  "updated": "2026-12-20",
+  "notes": "Les répertoires GitHub publics et flux Reddit servent à découvrir, pas à confirmer. UNiDAYS/Student Beans ont des accès privés et ne sont pas scrapés. Toute nouveauté automatique reste marquée à vérifier.",
+  "auto_sources": [
+    {
+      "id": "TheStudentRepo",
+      "kind": "github_readme",
+      "repo": "ATSDopi/TheStudentRepo",
+      "url": "https://github.com/ATSDopi/TheStudentRepo",
+      "locale": "international"
+    },
+    {
+      "id": "Student Dev Resources",
+      "kind": "github_readme",
+      "repo": "serithemage/awesome-student-developer-resources",
+      "url": "https://github.com/serithemage/awesome-student-developer-resources",
+      "locale": "international"
+    },
+    {
+      "id": "Awesome Edu Perks",
+      "kind": "github_readme",
+      "repo": "sdhutchins/awesome-edu-perks",
+      "url": "https://github.com/sdhutchins/awesome-edu-perks",
+      "locale": "USA, vérifier France"
+    },
+    {
+      "id": "Student Developer Deals",
+      "kind": "github_readme",
+      "repo": "Ildarflame/awesome-student-developer-deals",
+      "url": "https://github.com/Ildarflame/awesome-student-developer-deals",
+      "locale": "international"
+    },
+    {
+      "id": "Student Discounts",
+      "kind": "github_readme",
+      "repo": "Computurtle/student-discounts",
+      "url": "https://github.com/Computurtle/student-discounts",
+      "locale": "international"
+    },
+    {
+      "id": "Student Benefits",
+      "kind": "github_readme",
+      "repo": "Mapaor/student-benefits",
+      "url": "https://github.com/Mapaor/student-benefits",
+      "locale": "international"
+    },
+    {
+      "id": "r/etudiants",
+      "kind": "reddit_rss",
+      "url": "https://www.reddit.com/r/etudiants/new/.rss?limit=25",
+      "locale": "France"
+    },
+    {
+      "id": "r/bon_plan_etudiant",
+      "kind": "reddit_rss",
+      "url": "https://www.reddit.com/r/bon_plan_etudiant/new/.rss?limit=25",
+      "locale": "France"
+    }
+  ],
+  "manual_sources": [
+    {
+      "id": "UNiDAYS France",
+      "url": "https://www.myunidays.com/FR/fr-FR",
+      "reason": "Codes personnalisés et accès protégé : consulter directement"
+    },
+    {
+      "id": "Student Beans France",
+      "url": "https://www.studentbeans.com/fr",
+      "reason": "Éligibilité et promotions personnelles : consultation manuelle"
+    },
+    {
+      "id": "France Student",
+      "url": "https://francestudent.org/",
+      "reason": "Vérifier l'origine et le fournisseur de chaque offre"
+    },
+    {
+      "id": "ISIC France",
+      "url": "https://www.isic.fr/",
+      "reason": "Adhésion/carte et disponibilité selon prestataire"
+    },
+    {
+      "id": "BonsPlans.eu",
+      "url": "https://bonsplans.eu/",
+      "reason": "Agrégateur tiers : validation de la source officielle nécessaire"
+    },
+    {
+      "id": "StudentWowDeals France",
+      "url": "https://studentwowdeals.com/fr/",
+      "reason": "Affiliation possible, comparer avec le prix public"
+    },
+    {
+      "id": "Github Student Pack",
+      "url": "https://education.github.com/pack",
+      "reason": "Compte existant, catalogue déjà traité"
+    },
+    {
+      "id": "Reddit r/github",
+      "url": "https://www.reddit.com/r/github/",
+      "reason": "Discussions non vérifiées et très internationales"
+    }
+  ]
+}
