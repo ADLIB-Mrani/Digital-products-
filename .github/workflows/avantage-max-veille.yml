@@ -1,0 +1,41 @@
+name: Veille des avantages étudiants (GitHub et Reddit)
+on:
+  schedule:
+    # Deux fois par semaine, à :37 pour éviter l'heure pleine (UTC).
+    - cron: '37 7 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: avantage-max-veille
+  cancel-in-progress: false
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Préparer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exécuter les tests du collecteur
+        run: python avantage-max-unifie/veille/collecte.py --self-test
+      - name: Chercher de nouvelles ressources publiques
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python avantage-max-unifie/veille/collecte.py
+      - name: Publier seulement les nouvelles découvertes
+        run: |
+          if ! git diff --quiet -- avantage-max-unifie/decouvertes.csv; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add avantage-max-unifie/decouvertes.csv
+            git commit -m "veille: ajoute des signalements étudiants non vérifiés [skip ci]"
+            git push
+          else
+            echo "Pas de nouvelle découverte : aucune modification"
+          fi
