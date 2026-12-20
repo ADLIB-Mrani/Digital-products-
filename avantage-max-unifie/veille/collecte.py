@@ -26,6 +26,7 @@ BASE = Path(__file__).resolve().parents[1]
 SOURCES = BASE / "veille" / "sources.json"
 DISCOVERIES = BASE / "decouvertes.csv"
 CURATED = BASE / "catalogue.csv"
+STATUS = BASE / "veille" / "etat.json"
 FIELDNAMES = ["Origine", "Nom", "Domaine", "Avantage", "Lien",
               "Eligibilité", "Coût", "Statut"]
 UA = "AvantageMaxVeille/1.0 (public student-deals discovery)"
@@ -197,15 +198,25 @@ def run(dry_run=False):
         print(line)
     print("Candidats reçus :", len(candidates),
           "nouveaux :", len(new), "historique :", len(earlier))
-    if dry_run or not new:
+    if dry_run:
         return 0
-    DISCOVERIES.parent.mkdir(parents=True, exist_ok=True)
-    with DISCOVERIES.open("w", encoding="utf-8", newline="") as fp:
-        w = csv.DictWriter(fp, fieldnames=FIELDNAMES, delimiter=";",
-                           quoting=csv.QUOTE_MINIMAL)
-        w.writeheader()
-        w.writerows(earlier + new)
-    print("Ajoutés dans", DISCOVERIES)
+    if new:
+        DISCOVERIES.parent.mkdir(parents=True, exist_ok=True)
+        with DISCOVERIES.open("w", encoding="utf-8", newline="") as fp:
+            w = csv.DictWriter(fp, fieldnames=FIELDNAMES, delimiter=";",
+                               quoting=csv.QUOTE_MINIMAL)
+            w.writeheader()
+            w.writerows(earlier + new)
+        print("Ajoutés dans", DISCOVERIES)
+    status = {
+        "last_checked": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "run_status": "Terminé ; les sources inaccessibles sont ignorées",
+        "new_items": len(new),
+        "total_discoveries": len(earlier) + len(new),
+        "source_results": diagnostics,
+    }
+    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n",
+                      encoding="utf-8")
     return 0
 
 def self_test():
